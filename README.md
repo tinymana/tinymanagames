@@ -24,6 +24,7 @@ A single static page with no build step.
 | `whiteout-title.jpg` | Title screen for Whiteout: Beneath the Ice |
 | `flockandconquer-title.jpg` | Title screen for Flock & Conquer |
 | `towtruck-title.jpg` | Title screen for Tow Truck Tycoon |
+| `skidoodle-title.jpg` | Title screen for Ski Doodle |
 
 ## Run it locally
 
