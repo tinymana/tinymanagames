@@ -22,6 +22,7 @@ A single static page with no build step.
 | `dinkordie-title.jpg` | Title screen for Dink or Die |
 | `trailblazer-title.jpg` | Title screen for Trailblazer |
 | `whiteout-title.jpg` | Title screen for Whiteout: Beneath the Ice |
+| `flockandconquer-title.jpg` | Title screen for Flock & Conquer |
 
 ## Run it locally
 
