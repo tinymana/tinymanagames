@@ -20,6 +20,7 @@ A single static page with no build step.
 | `fridaynight-title.jpg` | Title screen for Friday Night Dynasty |
 | `teejam-title.jpg` | Title screen for Tee Jam |
 | `dinkordie-title.jpg` | Title screen for Dink or Die |
+| `trailblazer-title.jpg` | Title screen for Trailblazer |
 
 ## Run it locally
 
