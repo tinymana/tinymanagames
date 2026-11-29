@@ -23,6 +23,7 @@ A single static page with no build step.
 | `trailblazer-title.jpg` | Title screen for Trailblazer |
 | `whiteout-title.jpg` | Title screen for Whiteout: Beneath the Ice |
 | `flockandconquer-title.jpg` | Title screen for Flock & Conquer |
+| `towtruck-title.jpg` | Title screen for Tow Truck Tycoon |
 
 ## Run it locally
 
