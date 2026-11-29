@@ -21,6 +21,7 @@ A single static page with no build step.
 | `teejam-title.jpg` | Title screen for Tee Jam |
 | `dinkordie-title.jpg` | Title screen for Dink or Die |
 | `trailblazer-title.jpg` | Title screen for Trailblazer |
+| `whiteout-title.jpg` | Title screen for Whiteout: Beneath the Ice |
 
 ## Run it locally
 
