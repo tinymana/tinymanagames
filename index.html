@@ -137,7 +137,7 @@ a.slot:hover, a.slot:focus-visible { border-color: var(--sun-gold); background: 
 .dna-hero .dots { display: flex; gap: 8px; }
 .dna-hero .dots button { width: 28px; height: 10px; padding: 0; cursor: pointer; background: var(--line); border: 0; }
 .dna-hero .dots button[aria-pressed="true"] { background: var(--sun-gold); }
-.cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.cta-row { display: flex; gap: 14px 30px; flex-wrap: wrap; align-items: center; }
 
 /* Mana casts: a play counter shown as an arcade credit display beside each Play now button */
 .plays { display: inline-flex; align-items: center; gap: 8px; }
@@ -231,7 +231,24 @@ section > .wrap > p.intro { color: var(--muted); max-width: 38em; margin: 0 0 40
 .next b { font-family: var(--display); color: var(--cream); font-size: 15px; }
 
 /* Workshop builds: a compact row under the playable games */
-.soon-h { font-size: clamp(20px, 2.6vw, 28px); margin: 80px 0 28px; padding-top: 32px; border-top: 2px solid var(--line); }
+.soon-h { font-size: clamp(20px, 2.6vw, 28px); margin: 80px 0 10px; padding-top: 32px; border-top: 2px solid var(--line); }
+.soon-p { color: var(--muted); margin: 0 0 28px; max-width: 38em; }
+.soon-card .meta { gap: 8px; flex-wrap: nowrap; }
+.soon-card .meta .no { white-space: nowrap; }
+.soon-card .pill { padding: 2px 7px; font-size: 12px; gap: 6px; white-space: nowrap; }
+.soon-card .pill i { width: 6px; height: 6px; }
+.rank-b { font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--ink); background: var(--sun-gold); padding: 2px 6px; }
+.rank-b[hidden] { display: none; }
+.updown { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; font-family: var(--display); }
+.updown .n { min-width: 2.2em; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--cream); }
+.updown button { cursor: pointer; background: transparent; border: 0; padding: 4px 6px; font-size: 17px; line-height: 1; }
+.updown .up { color: #4ade80; }
+.updown .down { color: #f87171; }
+.updown button:hover:not(:disabled) { background: var(--ink-2); outline: 2px solid currentColor; }
+.updown button:disabled { cursor: default; opacity: .3; }
+.updown button[aria-pressed="true"] { opacity: 1; }
+.updown .up[aria-pressed="true"] { background: #4ade80; color: var(--ink); }
+.updown .down[aria-pressed="true"] { background: #f87171; color: var(--ink); }
 .soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
 .soon-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .soon-card .screen { box-shadow: 6px 6px 0 var(--line); border-color: var(--muted); margin-bottom: 6px; }
@@ -377,6 +394,85 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
   .pill i { animation: none; }
   .btn { transition: none; }
 }
+
+/* Builds toolbar: view (cards / grid / list), filter and sort */
+.build-bar { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin: -8px 0 36px; padding: 12px 0; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+.seg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.seg-l { font-family: var(--body); font-weight: 700; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.seg button { font-family: var(--display); font-size: 13px; color: var(--cream); background: var(--ink-2); border: 2px solid var(--line); padding: 5px 10px; cursor: pointer; border-radius: 0; }
+.seg button:hover { border-color: var(--sun-gold); }
+.seg button[aria-pressed="true"] { background: var(--sun-gold); color: var(--ink); border-color: var(--sun-gold); }
+.seg button small { font-size: 11px; opacity: .65; margin-left: 5px; }
+.seg button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+.build-none { color: var(--muted); font-family: var(--display); font-size: 14px; }
+.builds-box .build[hidden] { display: none !important; }
+
+/* Grid view: compact tiles */
+.builds-box.view-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; align-items: stretch; }
+.builds-box.view-grid .build { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.builds-box.view-grid .build .screen { order: 0; box-shadow: 6px 6px 0 var(--sun-red); margin-bottom: 12px; border-width: 2px; }
+.builds-box.view-grid .build:nth-child(even) .screen { box-shadow: 6px 6px 0 var(--sun-gold); }
+.builds-box.view-grid .screen img { aspect-ratio: 3 / 2; }
+.builds-box.view-grid .screen .play { left: 10px; bottom: 10px; font-size: 12px; padding: 4px 8px; border-width: 2px; }
+.builds-box.view-grid .build > div { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.builds-box.view-grid .build h3 { font-size: 20px; margin: 10px 0 4px; }
+.builds-box.view-grid .build .tag { font-size: 14px; margin: 0 0 12px; }
+.builds-box.view-grid .build p:not(.tag) { display: none; }
+.builds-box.view-grid .dna { gap: 10px; padding: 5px 14px 5px 6px; margin: 0 0 16px; border-width: 2px; box-shadow: 3px 3px 0 var(--sun-orange); }
+.builds-box.view-grid .dna .helix { width: 56px; height: 26px; }
+.builds-box.view-grid .dna .dna-k { font-size: 9px; }
+.builds-box.view-grid .dna .dna-v { font-size: 12px; }
+.builds-box.view-grid .cta-row { margin-top: auto; gap: 12px 24px; }
+.builds-box.view-grid .btn { font-size: 13px; padding: 8px 12px; }
+.builds-box.view-grid .plays-l { display: none; }
+.builds-box.view-grid .plays .coin { width: 20px; height: 20px; }
+.builds-box.view-grid .plays .digits b { width: 13px; height: 20px; font-size: 12px; }
+
+/* List view: one row per game */
+.builds-box.view-list { display: flex; flex-direction: column; border-top: 2px solid var(--line); }
+.builds-box.view-list .build { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px 0; margin: 0; border-bottom: 2px solid var(--line); }
+.builds-box.view-list .build .screen { order: 0; box-shadow: none; border-width: 2px; }
+.builds-box.view-list .screen img { aspect-ratio: 3 / 2; }
+.builds-box.view-list .screen .play { display: none; }
+.builds-box.view-list .build > div { display: grid; grid-template-columns: minmax(0, 1fr) 280px auto; grid-template-areas: "meta dna cta" "title dna cta" "tag dna cta"; column-gap: 24px; row-gap: 2px; align-items: center; }
+.builds-box.view-list .meta { grid-area: meta; font-size: 12px; }
+.builds-box.view-list .meta .pill { padding: 1px 7px; gap: 6px; }
+.builds-box.view-list .meta .pill i { width: 6px; height: 6px; }
+.builds-box.view-list .build h3 { grid-area: title; font-size: 19px; margin: 2px 0 0; }
+.builds-box.view-list .build .tag { grid-area: tag; font-size: 13px; margin: 0; }
+.builds-box.view-list .build p:not(.tag) { display: none; }
+.builds-box.view-list .dna { grid-area: dna; margin: 0; gap: 10px; padding: 4px 14px 4px 6px; border-width: 2px; box-shadow: none; max-width: 100%; justify-self: start; }
+.builds-box.view-list .dna .helix { width: 48px; height: 22px; }
+.builds-box.view-list .dna .dna-k { font-size: 9px; }
+.builds-box.view-list .dna .dna-v { font-size: 12px; }
+.builds-box.view-list .cta-row { grid-area: cta; flex-wrap: nowrap; gap: 24px; }
+.builds-box.view-list .btn { font-size: 13px; padding: 8px 12px; }
+.builds-box.view-list .plays-l { display: none; }
+.builds-box.view-list .plays .coin { width: 20px; height: 20px; }
+.builds-box.view-list .plays .digits b { width: 13px; height: 20px; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .builds-box.view-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .builds-box.view-list .dna { display: none; }
+  .builds-box.view-list .build > div { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta cta" "title cta" "tag cta"; }
+}
+@media (max-width: 560px) {
+  .builds-box.view-grid { grid-template-columns: minmax(0, 1fr); }
+  .builds-box.view-list .build { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+  .builds-box.view-list .build > div { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "title" "cta"; row-gap: 6px; }
+  .builds-box.view-list .build .tag { display: none; }
+  .builds-box.view-list .plays { display: none; }
+}
+.builds-box.view-cards .build + .build { margin-top: 0; }
+.builds-box.view-cards .build:not([hidden]) ~ .build:not([hidden]) { margin-top: 72px; }
+/* Play now sits on the right, the mana counter to its left */
+.builds-box .cta-row { justify-content: space-between; }
+.builds-box .cta-row .plays { order: 1; }
+.builds-box .cta-row .btn { order: 2; }
+.builds-box.view-grid .cta-row, .builds-box.view-cards .cta-row { align-self: stretch; width: 100%; }
+.builds-box.view-list .cta-row { justify-content: flex-end; }
+/* Live / Demo pill on the right of the build-number row */
+.builds-box .build .meta { justify-content: space-between; align-self: stretch; width: 100%; }
 </style>
 </head>
 <body>
@@ -498,6 +594,30 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
     <p class="label">Builds</p>
     <h2>Now playing</h2>
     <p class="intro">Every game here is free to play and runs in the browser. Each one lists its Retro DNA: the two classics it descends from.</p>
+
+    <div class="build-bar" role="group" aria-label="Show builds as">
+      <div class="seg" data-ctl="view">
+        <span class="seg-l" id="seg-view">View</span>
+        <button type="button" data-v="cards">Cards</button>
+        <button type="button" data-v="grid">Grid</button>
+        <button type="button" data-v="list">List</button>
+      </div>
+      <div class="seg" data-ctl="show">
+        <span class="seg-l">Show</span>
+        <button type="button" data-v="all">All</button>
+        <button type="button" data-v="live">Live</button>
+        <button type="button" data-v="demo">Demo</button>
+      </div>
+      <div class="seg" data-ctl="sort">
+        <span class="seg-l">Sort</span>
+        <button type="button" data-v="build">Build #</button>
+        <button type="button" data-v="new">Newest</button>
+        <button type="button" data-v="plays">Most played</button>
+      </div>
+    </div>
+    <p class="build-none" hidden>No builds match that filter.</p>
+
+    <div class="builds-box view-grid" id="build-list">
 
     <div class="build">
       <a class="screen" href="https://www.ryansgolf.app" data-game="ryan" target="_blank" rel="noopener">
@@ -674,15 +794,24 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
       </div>
     </div>
 
+    </div>
+
     <h3 class="soon-h">In the workshop</h3>
-    <div class="soon">
-      <article class="soon-card">
+    <p class="soon-p">Vote builds up or down. The tiles are ranked by score, so the top one is what people want made next.</p>
+    <div class="soon" id="workshop">
+      <article class="soon-card" data-vote="pickleball">
         <div class="screen r32">
           <img src="pickleball-title.jpg" alt="Title screen of Pickleball Dynasty: two doubles teams face off across the net on a palm-lined court at sunset, with a menu offering Career Mode, Dynasty Mode, Exhibition, Online Play and Options" width="1200" height="800">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 05</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Pickleball Dynasty</h4>
         <p class="tag">Start local. Build your legacy. Rule the court.</p>
@@ -691,13 +820,19 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">Super Tennis <i>meets</i> SimGolf</span></div>
         </div>
       </article>
-      <article class="soon-card">
+      <article class="soon-card" data-vote="beerleague">
         <div class="screen r32">
           <img src="beerleague-title.jpg" alt="Title art for Beer League Hockey: a crest with crossed sticks and a beer mug over an outdoor rink at dusk, with The Penalty Box sports bar glowing in neon beside the ice" width="1200" height="800">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 06</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Beer League Hockey</h4>
         <p class="tag">16-bit arcade hockey with a rec-league dynasty</p>
@@ -706,13 +841,19 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">NHL '94 <i>meets</i> Willy Beamish</span></div>
         </div>
       </article>
-      <article class="soon-card">
+      <article class="soon-card" data-vote="dinkordie">
         <div class="screen r32">
           <img src="dinkordie-title.jpg" alt="Title screen of Dink or Die: two fired-up pickleball players flank a blazing logo over a stadium court at dusk, with a menu offering Play Now, World Tour, Create Player, Training, Multiplayer, World Records and Options" width="1280" height="720">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 08</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Dink or Die</h4>
         <p class="tag">Rule the kitchen. Real pickleball with 1990s arcade attitude.</p>
@@ -721,13 +862,19 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">Super Tennis <i>meets</i> NBA Jam</span></div>
         </div>
       </article>
-      <article class="soon-card">
+      <article class="soon-card" data-vote="trailblazer">
         <div class="screen r32">
           <img src="trailblazer-title.jpg" alt="Title screen of Trailblazer: a backpack and trekking poles rest by a white-blazed rock and an Appalachian Trail signpost, overlooking misty forested mountains at sunset" width="1280" height="720">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 09</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Trailblazer</h4>
         <p class="tag">Thru-hike the Appalachian Trail, Georgia to Maine. The wilderness is the only enemy.</p>
@@ -736,13 +883,19 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">The Oregon Trail <i>meets</i> The Long Dark</span></div>
         </div>
       </article>
-      <article class="soon-card">
+      <article class="soon-card" data-vote="whiteout">
         <div class="screen r32">
           <img src="whiteout-title.jpg" alt="Title screen of Whiteout: Beneath the Ice: a courier in a yellow jacket stands with a snowboard in falling snow, looking across a bridge to an industrial settlement built into the mountain" width="1280" height="720">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 10</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Whiteout: Beneath the Ice</h4>
         <p class="tag">The world froze. The mountain is your highway.</p>
@@ -751,13 +904,19 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">1080° Snowboarding <i>meets</i> Beneath a Steel Sky</span></div>
         </div>
       </article>
-      <article class="soon-card">
+      <article class="soon-card" data-vote="flockandconquer">
         <div class="screen r32">
           <img src="flockandconquer-title.jpg" alt="Title screen of Flock &amp; Conquer: a stern shepherd in a field cap and her border collie overlook a ranch and a large flock of sheep, beside a military-style command menu" width="1280" height="720">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 11</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Flock &amp; Conquer</h4>
         <p class="tag">The real-time sheep herding strategy game. Ridiculously serious about sheep.</p>
@@ -766,13 +925,19 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">Command &amp; Conquer <i>meets</i> Sheep</span></div>
         </div>
       </article>
-      <article class="soon-card">
+      <article class="soon-card" data-vote="towtruck">
         <div class="screen r32">
           <img src="towtruck-title.jpg" alt="Title screen of Tow Truck Tycoon: a yellow tow truck hauls a purple car down a wet city highway at dusk, with a skyline behind and a billboard reading 8 players, one city" width="1280" height="720">
         </div>
         <div class="meta">
+          <span class="rank-b" hidden></span>
           <span class="no">Build 12</span>
-          <span class="pill wip"><i></i>In the workshop</span>
+          <span class="pill wip"><i></i>Coding</span>
+          <span class="updown" role="group" aria-label="Vote">
+            <button class="up" type="button" aria-label="Vote up" disabled>&#9650;</button>
+            <span class="n">-</span>
+            <button class="down" type="button" aria-label="Vote down" disabled>&#9660;</button>
+          </span>
         </div>
         <h4>Tow Truck Tycoon</h4>
         <p class="tag">Eight players. One city. Build the biggest towing empire.</p>
@@ -1338,7 +1503,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
   for (var i = 0; i < boxes.length; i++) { coin(boxes[i].querySelector('.coin')); paint(boxes[i], null); }
   if (!call) return;
   call('/game_plays?select=slug,plays').then(function (res) { if (!res.ok) throw 0; return res.json(); })
-    .then(function (rows) { rows.forEach(function (r) { counts[r.slug] = Number(r.plays) || 0; }); rollUp(); }, function () {});
+    .then(function (rows) { rows.forEach(function (r) { counts[r.slug] = Number(r.plays) || 0; }); window.tmPlayCounts = Object.assign({}, counts); window.dispatchEvent(new Event('tm-counts')); rollUp(); }, function () {});
 
   // One play per game per browser session, counted when a Play link is clicked.
   var done = {};
@@ -1375,6 +1540,111 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
     if (!still) requestAnimationFrame(draw);
   }
   draw(0); if (!still) requestAnimationFrame(draw);
+})();
+
+// Workshop voting: one up or down vote per build per browser; tiles are ranked by net score (Supabase).
+(function () {
+  var grid = document.getElementById('workshop'), call = window.tinyManaCall; if (!grid || !call) return;
+  var tiles = Array.prototype.slice.call(grid.querySelectorAll('[data-vote]')), spare = grid.querySelector('.soon-card.empty');
+  var order = {}; tiles.forEach(function (t, i) { order[t.getAttribute('data-vote')] = i; });
+  var mem = {}, score = {}, mine = {}, loaded = false;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+  function set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+  var voter = get('tm_voter');
+  if (!voter) {
+    voter = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+    set('tm_voter', voter);
+  }
+  try { var saved = JSON.parse(get('tm_updown') || '{}'); for (var k in saved) if (saved[k] === 1 || saved[k] === -1) mine[k] = saved[k]; } catch (e) {}
+  function save() { set('tm_updown', JSON.stringify(mine)); }
+  function render() {
+    tiles.sort(function (a, b) { var x = a.getAttribute('data-vote'), y = b.getAttribute('data-vote'); return (score[y] || 0) - (score[x] || 0) || order[x] - order[y]; });
+    tiles.forEach(function (t, i) {
+      var slug = t.getAttribute('data-vote'), up = t.querySelector('.up'), down = t.querySelector('.down'), badge = t.querySelector('.rank-b');
+      var v = mine[slug] || 0, n = score[slug] || 0, name = t.querySelector('h4').textContent;
+      grid.insertBefore(t, spare);
+      badge.hidden = false; badge.textContent = '#' + (i + 1);
+      t.querySelector('.n').textContent = n;
+      up.disabled = down.disabled = !loaded || v !== 0;
+      up.setAttribute('aria-pressed', v === 1); down.setAttribute('aria-pressed', v === -1);
+      up.setAttribute('aria-label', 'Vote ' + name + ' up');
+      down.setAttribute('aria-label', 'Vote ' + name + ' down');
+      t.querySelector('.updown').setAttribute('aria-label', name + ': score ' + n + ', ranked ' + (i + 1) + (v ? '. You voted ' + (v > 0 ? 'up' : 'down') : ''));
+    });
+  }
+  function cast(slug, v) {
+    if (mine[slug] || !loaded) return;
+    var before = score[slug] || 0;
+    mine[slug] = v; save(); score[slug] = Math.max(0, before + v); render();   // the score never goes below zero
+    call('/workshop_votes', { method: 'POST', body: JSON.stringify({ slug: slug, voter_id: voter, value: v }) }).then(function (res) {
+      if (res.ok) return;
+      score[slug] = before;                                    // not counted
+      if (res.status !== 409) { delete mine[slug]; save(); }
+      render();
+    }, function () { score[slug] = before; delete mine[slug]; save(); render(); });
+  }
+  tiles.forEach(function (t) {
+    var slug = t.getAttribute('data-vote');
+    t.querySelector('.up').addEventListener('click', function () { cast(slug, 1); });
+    t.querySelector('.down').addEventListener('click', function () { cast(slug, -1); });
+  });
+  call('/workshop_games?select=slug,votes').then(function (res) { if (!res.ok) throw 0; return res.json(); })
+    .then(function (rows) { rows.forEach(function (r) { score[r.slug] = Math.max(0, Number(r.votes) || 0); }); loaded = true; render(); }, function () {});
+})();
+</script>
+
+<script>
+/* Builds toolbar: view, filter and sort. Choices are remembered in this browser. */
+(function () {
+  var box = document.getElementById('build-list');
+  if (!box) return;
+  var cards = [].slice.call(box.querySelectorAll(':scope > .build'));
+  var none = document.querySelector('.build-none');
+  cards.forEach(function (c, i) {
+    var pill = c.querySelector('.pill'), no = c.querySelector('.meta .no'), link = c.querySelector('[data-game]');
+    c.dataset.status = pill && pill.classList.contains('wip') ? 'demo' : 'live';
+    c.dataset.no = no ? parseInt(no.textContent.replace(/\D+/g, ''), 10) || i : i;
+    c.dataset.slug = link ? link.getAttribute('data-game') : '';
+  });
+  function get(k, d, ok) { try { var v = localStorage.getItem(k); return ok.indexOf(v) >= 0 ? v : d; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var state = {
+    view: get('tm_view', 'grid', ['cards', 'grid', 'list']),
+    show: get('tm_show', 'all', ['all', 'live', 'demo']),
+    sort: get('tm_sort', 'build', ['build', 'new', 'plays'])
+  };
+  function plays(c) { var p = window.tmPlayCounts || {}; return p[c.dataset.slug] || 0; }
+  function apply() {
+    box.className = 'builds-box view-' + state.view;
+    var list = cards.slice().sort(function (a, b) {
+      if (state.sort === 'plays') return plays(b) - plays(a) || a.dataset.no - b.dataset.no;
+      return state.sort === 'new' ? b.dataset.no - a.dataset.no : a.dataset.no - b.dataset.no;
+    });
+    var shown = 0;
+    list.forEach(function (c) {
+      box.appendChild(c);
+      var on = state.show === 'all' || c.dataset.status === state.show;
+      c.hidden = !on;
+      if (on) { c.classList.toggle('flip', shown % 2 === 1); shown++; }   // cards view alternates sides
+    });
+    if (none) none.hidden = shown > 0;
+    [].forEach.call(document.querySelectorAll('.build-bar .seg'), function (seg) {
+      var k = seg.getAttribute('data-ctl');
+      [].forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === state[k])); });
+    });
+  }
+  // counts on the filter buttons
+  [['all', cards.length], ['live', cards.filter(function (c) { return c.dataset.status === 'live'; }).length], ['demo', cards.filter(function (c) { return c.dataset.status === 'demo'; }).length]].forEach(function (x) {
+    var b = document.querySelector('.seg[data-ctl="show"] button[data-v="' + x[0] + '"]');
+    if (b) { var sm = document.createElement('small'); sm.textContent = x[1]; b.appendChild(sm); }
+  });
+  document.querySelector('.build-bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.parentNode.getAttribute('data-ctl');
+    state[k] = b.getAttribute('data-v'); put('tm_' + k, state[k]); apply();
+  });
+  window.addEventListener('tm-counts', function () { if (state.sort === 'plays') apply(); });
+  apply();
 })();
 </script>
 </body>
