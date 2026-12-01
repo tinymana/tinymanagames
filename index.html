@@ -414,7 +414,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 .builds-box.view-grid .build:nth-child(even) .screen { box-shadow: 6px 6px 0 var(--sun-gold); }
 .builds-box.view-grid .screen img { aspect-ratio: 3 / 2; }
 .builds-box.view-grid .screen .play { left: 10px; bottom: 10px; font-size: 12px; padding: 4px 8px; border-width: 2px; }
-.builds-box.view-grid .build > div { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.builds-box.view-grid .build > div:not(.screen) { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
 .builds-box.view-grid .build h3 { font-size: 20px; margin: 10px 0 4px; }
 .builds-box.view-grid .build .tag { font-size: 14px; margin: 0 0 12px; }
 .builds-box.view-grid .build p:not(.tag) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
@@ -434,7 +434,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 .builds-box.view-list .build .screen { order: 0; box-shadow: none; border-width: 2px; }
 .builds-box.view-list .screen img { aspect-ratio: 3 / 2; }
 .builds-box.view-list .screen .play { display: none; }
-.builds-box.view-list .build > div { display: grid; grid-template-columns: minmax(0, 1fr) 280px auto; grid-template-areas: "meta dna cta" "title dna cta" "tag dna cta"; column-gap: 24px; row-gap: 2px; align-items: center; }
+.builds-box.view-list .build > div:not(.screen) { display: grid; grid-template-columns: minmax(0, 1fr) 280px auto; grid-template-areas: "meta dna cta" "title dna cta" "tag dna cta"; column-gap: 24px; row-gap: 2px; align-items: center; }
 .builds-box.view-list .meta { grid-area: meta; font-size: 12px; }
 .builds-box.view-list .meta .pill { padding: 1px 7px; gap: 6px; }
 .builds-box.view-list .meta .pill i { width: 6px; height: 6px; }
@@ -454,12 +454,12 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 @media (max-width: 900px) {
   .builds-box.view-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .builds-box.view-list .dna { display: none; }
-  .builds-box.view-list .build > div { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta cta" "title cta" "tag cta"; }
+  .builds-box.view-list .build > div:not(.screen) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta cta" "title cta" "tag cta"; }
 }
 @media (max-width: 560px) {
   .builds-box.view-grid { grid-template-columns: minmax(0, 1fr); }
   .builds-box.view-list .build { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
-  .builds-box.view-list .build > div { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "title" "cta"; row-gap: 6px; }
+  .builds-box.view-list .build > div:not(.screen) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "title" "cta"; row-gap: 6px; }
   .builds-box.view-list .build .tag { display: none; }
   .builds-box.view-list .plays { display: none; }
 }
@@ -474,6 +474,10 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 /* Live / Demo pill on the right of the build-number row */
 .builds-box .build .meta { justify-content: space-between; align-self: stretch; width: 100%; }
 .build-bar [hidden] { display: none !important; }
+.btn.store { background: var(--ink-2); color: var(--cream); border: 2px dashed var(--line); box-shadow: none; cursor: default; transform: none; }
+.btn.store:hover { transform: none; box-shadow: none; }
+.phone-only { font-family: var(--body); font-weight: 700; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); order: 1; }
+.builds-box .cta-row .btn.store { order: 2; }
 </style>
 </head>
 <body>
@@ -528,11 +532,11 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
               <span class="slot-t"><b>Jottonia</b><small>Investor's republic sim</small></span>
               <em>&#9654; Play</em>
             </a>
-            <a class="slot" href="https://tinymana.github.io/Steph/" data-game="stephon" target="_blank" rel="noopener">
+            <div class="slot off">
               <img src="stephon-title.jpg" alt="" width="1280" height="720">
-              <span class="slot-t"><b>Stephon</b><small>Walking virtual pet &middot; Demo</small></span>
-              <em>&#9654; Play</em>
-            </a>
+              <span class="slot-t"><b>Stephon</b><small>Walking virtual pet &middot; iPhone</small></span>
+              <em>Soon</em>
+            </div>
             <div class="slot off">
               <img src="beerleague-title.jpg" alt="" width="1200" height="800">
               <span class="slot-t"><b>Beer League Hockey</b><small>Arcade hockey dynasty</small></span>
@@ -794,14 +798,14 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
     </div>
 
     <div class="build">
-      <a class="screen r32" href="https://tinymana.github.io/Steph/" data-game="stephon" target="_blank" rel="noopener">
+      <div class="screen r32">
         <img src="stephon-title.jpg" alt="Stephon title screen: a muscled man in sunglasses with a towel over his shoulders and arms crossed, beside a yellow virtual-pet keychain showing 15,842 steps, under the line 10,000 steps? Cute." width="1280" height="720">
-      </a>
+      </div>
 
       <div>
         <div class="meta">
           <span class="no">Build 15</span>
-          <span class="pill wip"><i></i>Demo</span>
+          <span class="pill wip"><i></i>Coming soon</span>
         </div>
         <h3>Stephon</h3>
         <p class="tag">Your steps. Their happiness.</p>
@@ -811,8 +815,8 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
         </div>
         <p>Your personal Giga-Chad step trainer. Stephon (pronounced &ldquo;Step-on&rdquo;) makes sure you&rsquo;re moving&hellip; or, oh, you&rsquo;ll hear about it.</p>
         <div class="cta-row">
-          <a class="btn" href="https://tinymana.github.io/Steph/" data-game="stephon" target="_blank" rel="noopener">&#9654; Play now</a>
-          <span class="plays" data-plays="stephon"><canvas class="coin" width="9" height="9" aria-hidden="true"></canvas><span class="digits" aria-hidden="true"></span><span class="plays-l">mana casts</span></span>
+          <span class="phone-only">iPhone only</span>
+          <span class="btn store">Coming soon to the App Store</span>
         </div>
       </div>
     </div>
@@ -1625,7 +1629,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
   var none = document.querySelector('.build-none');
   cards.forEach(function (c, i) {
     var pill = c.querySelector('.pill'), no = c.querySelector('.meta .no'), link = c.querySelector('[data-game]');
-    c.dataset.status = pill && pill.classList.contains('wip') ? 'demo' : 'live';
+    c.dataset.status = !pill || !pill.classList.contains('wip') ? 'live' : (/soon/i.test(pill.textContent) ? 'soon' : 'demo');
     c.dataset.no = no ? parseInt(no.textContent.replace(/\D+/g, ''), 10) || i : i;
     c.dataset.slug = link ? link.getAttribute('data-game') : '';
   });
