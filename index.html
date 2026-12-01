@@ -473,6 +473,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 .builds-box.view-list .cta-row { justify-content: flex-end; }
 /* Live / Demo pill on the right of the build-number row */
 .builds-box .build .meta { justify-content: space-between; align-self: stretch; width: 100%; }
+.build-bar [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -519,12 +520,12 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
             </a>
             <a class="slot" href="https://tinymana.github.io/skidoodle/" data-game="skidoodle" target="_blank" rel="noopener">
               <img src="skidoodle-title.jpg" alt="" width="1200" height="900">
-              <span class="slot-t"><b>Ski Doodle</b><small>Skiing and painting &middot; Demo</small></span>
+              <span class="slot-t"><b>Ski Doodle</b><small>Skiing and painting</small></span>
               <em>&#9654; Play</em>
             </a>
             <a class="slot" href="https://tinymana.github.io/jot.os/" data-game="jottonia" target="_blank" rel="noopener">
               <img src="jottonia-title.jpg" alt="" width="1280" height="720">
-              <span class="slot-t"><b>Jottonia</b><small>Investor's republic sim &middot; Demo</small></span>
+              <span class="slot-t"><b>Jottonia</b><small>Investor's republic sim</small></span>
               <em>&#9654; Play</em>
             </a>
             <div class="slot off">
@@ -747,7 +748,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
       <div>
         <div class="meta">
           <span class="no">Build 13</span>
-          <span class="pill wip"><i></i>Demo</span>
+          <span class="pill"><i></i>Live</span>
         </div>
         <h3>Ski Doodle</h3>
         <p class="tag">Paint the snow with your skis!</p>
@@ -755,7 +756,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
           <canvas class="helix" width="32" height="14" aria-hidden="true"></canvas>
           <div class="dna-t"><span class="dna-k">Retro DNA</span><span class="dna-v">SkiFree <i>meets</i> Mario Paint</span></div>
         </div>
-        <p>Your skis leave coloured paint trails on a snowy canvas, and you race to recreate a target picture. Hit 90% accuracy to win, but the faster you ski, the wobblier your lines. Steer with WASD or the arrow keys, brake with Shift and jump with Space. It is an early prototype, for desktop with a keyboard or gamepad.</p>
+        <p>Your skis leave coloured paint trails on a snowy canvas, and you race to recreate a target picture. Hit 90% accuracy to win, but the faster you ski, the wobblier your lines. Steer with WASD or the arrow keys, brake with Shift and jump with Space. It plays on desktop with a keyboard or gamepad.</p>
         <div class="cta-row">
           <a class="btn" href="https://tinymana.github.io/skidoodle/" data-game="skidoodle" target="_blank" rel="noopener">&#9654; Play now</a>
           <span class="plays" data-plays="skidoodle"><canvas class="coin" width="9" height="9" aria-hidden="true"></canvas><span class="digits" aria-hidden="true"></span><span class="plays-l">mana casts</span></span>
@@ -771,7 +772,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
       <div>
         <div class="meta">
           <span class="no">Build 14</span>
-          <span class="pill wip"><i></i>Demo</span>
+          <span class="pill"><i></i>Live</span>
         </div>
         <h3>Jottonia</h3>
         <p class="tag">Build your fortune. Live extravagantly. Become a legend.</p>
@@ -1631,6 +1632,14 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
     var b = document.querySelector('.seg[data-ctl="show"] button[data-v="' + x[0] + '"]');
     if (b) { var sm = document.createElement('small'); sm.textContent = x[1]; b.appendChild(sm); }
   });
+  var showSeg = document.querySelector('.seg[data-ctl="show"]');
+  [].forEach.call(showSeg.querySelectorAll('button'), function (b) {
+    var n = parseInt((b.querySelector('small') || {}).textContent, 10) || 0;
+    if (b.getAttribute('data-v') !== 'all' && (n === 0 || n === cards.length)) b.hidden = true;
+  });
+  if (showSeg.querySelectorAll('button:not([hidden])').length < 2) showSeg.hidden = true;
+  var pick = showSeg.querySelector('button[data-v="' + state.show + '"]');
+  if (!pick || pick.hidden) state.show = 'all';
   document.querySelector('.build-bar').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var k = b.parentNode.getAttribute('data-ctl');
