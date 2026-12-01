@@ -417,7 +417,7 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 .builds-box.view-grid .build > div { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
 .builds-box.view-grid .build h3 { font-size: 20px; margin: 10px 0 4px; }
 .builds-box.view-grid .build .tag { font-size: 14px; margin: 0 0 12px; }
-.builds-box.view-grid .build p:not(.tag) { display: none; }
+.builds-box.view-grid .build p:not(.tag) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
 .builds-box.view-grid .dna { gap: 10px; padding: 5px 14px 5px 6px; margin: 0 0 16px; border-width: 2px; box-shadow: 3px 3px 0 var(--sun-orange); }
 .builds-box.view-grid .dna .helix { width: 56px; height: 26px; }
 .builds-box.view-grid .dna .dna-k { font-size: 9px; }
