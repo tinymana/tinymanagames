@@ -478,6 +478,18 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
 .btn.store:hover { transform: none; box-shadow: none; border-color: var(--sun-gold); color: var(--sun-gold); }
 .phone-only { font-family: var(--body); font-weight: 700; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); order: 1; }
 .builds-box .cta-row .btn.store { order: 2; }
+/* Capy Club: the Capy games sit together under one header in every view */
+.builds-box .fam-h { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding: 12px 16px; border: 2px solid var(--line); border-left: 6px solid var(--sun-gold); background: var(--ink-2); }
+.builds-box .fam-h b { font-family: var(--display); font-size: 18px; color: var(--cream); }
+.builds-box .fam-h span { font-family: var(--body); font-size: 13px; color: var(--muted); }
+.builds-box .fam-h a { font-family: var(--display); font-size: 13px; color: var(--sun-gold); text-decoration: none; }
+.builds-box .fam-h a:hover { text-decoration: underline; }
+.builds-box .fam-end { grid-column: 1 / -1; height: 0; }
+.builds-box.view-cards .fam-h { margin: 72px 0 0; }
+.builds-box.view-cards .fam-h + .build { margin-top: 40px; }
+.builds-box.view-cards .fam-end + .build:not([hidden]) { margin-top: 72px; }
+.builds-box.view-list .fam-h { margin: 18px 0 0; }
+.builds-box [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -567,6 +579,11 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
               <span class="slot-t"><b>Capy Mart</b><small>Supermarket checkout race</small></span>
               <em>&#9654; Play</em>
             </a>
+            <a class="slot" href="https://tinymana.github.io/Capy-Dirt/" data-game="capydirt" target="_blank" rel="noopener">
+              <img src="capydirt-title.jpg" alt="" width="1280" height="672">
+              <span class="slot-t"><b>Capy Dirt</b><small>Digger and dump truck building &middot; Demo</small></span>
+              <em>&#9654; Play</em>
+            </a>
             <a class="slot" href="https://tinymana.github.io/battle-mage/" data-game="battlemage" target="_blank" rel="noopener">
               <img src="battlemage-title.jpg" alt="" width="1280" height="853">
               <span class="slot-t"><b>Battle Mage</b><small>Twin-stick survival RPG</small></span>
@@ -615,11 +632,6 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
             <a class="slot" href="https://tinymana.github.io/pool-shark/" data-game="poolshark" target="_blank" rel="noopener">
               <img src="poolshark-title.jpg" alt="" width="1280" height="720">
               <span class="slot-t"><b>Pool Shark</b><small>Pool hustling &middot; Demo</small></span>
-              <em>&#9654; Play</em>
-            </a>
-            <a class="slot" href="https://tinymana.github.io/Capy-Dirt/" data-game="capydirt" target="_blank" rel="noopener">
-              <img src="capydirt-title.jpg" alt="" width="1280" height="672">
-              <span class="slot-t"><b>Capy Dirt</b><small>Digger and dump truck building &middot; Demo</small></span>
               <em>&#9654; Play</em>
             </a>
             <a class="slot" href="https://tinymana.github.io/Stray-light/" data-game="straylight" target="_blank" rel="noopener">
@@ -2281,19 +2293,30 @@ footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 46em; }
     sort: get('tm_sort', 'build', ['build', 'new', 'plays'])
   };
   function plays(c) { var p = window.tmPlayCounts || {}; return p[c.dataset.slug] || 0; }
+  var famHead = document.createElement('div'), famEnd = document.createElement('div');
+  famHead.className = 'fam-h'; famEnd.className = 'fam-end'; famEnd.setAttribute('aria-hidden', 'true');
+  famHead.innerHTML = '<div><b>Capy Club</b> <span>The Capy games, all together.</span></div><a href="https://capyclub.games" target="_blank" rel="noopener">capyclub.games &#8599;</a>';
   function apply() {
     box.className = 'builds-box view-' + state.view;
     var list = cards.slice().sort(function (a, b) {
       if (state.sort === 'plays') return plays(b) - plays(a) || a.dataset.no - b.dataset.no;
       return state.sort === 'new' ? b.dataset.no - a.dataset.no : a.dataset.no - b.dataset.no;
     });
-    var shown = 0;
+    // Capy Club: keep the Capy games together, where the first of them falls in the sort
+    var capy = list.filter(function (c) { return /^capy/.test(c.dataset.slug); });
+    if (capy.length) {
+      var at = list.indexOf(capy[0]), rest = list.filter(function (c) { return capy.indexOf(c) < 0; });
+      list = rest.slice(0, at).concat([famHead], capy, [famEnd], rest.slice(at));
+    }
+    var shown = 0, capyShown = 0;
     list.forEach(function (c) {
       box.appendChild(c);
+      if (c === famHead || c === famEnd) return;
       var on = state.show === 'all' || c.dataset.status === state.show;
       c.hidden = !on;
-      if (on) { c.classList.toggle('flip', shown % 2 === 1); shown++; }   // cards view alternates sides
+      if (on) { c.classList.toggle('flip', shown % 2 === 1); shown++; if (/^capy/.test(c.dataset.slug)) capyShown++; }   // cards view alternates sides
     });
+    famHead.hidden = famEnd.hidden = capyShown === 0;
     if (none) none.hidden = shown > 0;
     [].forEach.call(document.querySelectorAll('.build-bar .seg'), function (seg) {
       var k = seg.getAttribute('data-ctl');
