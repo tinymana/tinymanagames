@@ -25,6 +25,7 @@ A single static page with no build step.
 | `flockandconquer-title.jpg` | Title screen for Flock & Conquer |
 | `towtruck-title.jpg` | Title screen for Tow Truck Tycoon |
 | `skidoodle-title.jpg` | Title screen for Ski Doodle |
+| `bambinos-title.jpg` | Title art for Bambino's |
 | `pinballempire-title.jpg` | Title screen for Pinball Empire |
 
 ## Run it locally
