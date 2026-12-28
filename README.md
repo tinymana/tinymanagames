@@ -28,6 +28,7 @@ A single static page with no build step.
 | `bambinos-title.jpg` | Title art for Bambino's |
 | `pinballempire-title.jpg` | Title screen for Pinball Empire |
 | `bountyblues-title.jpg` | Key art for Bounty Blues Pinball |
+| `offthewall-title.jpg` | Key art for Off the Wall |
 
 ## Run it locally
 
