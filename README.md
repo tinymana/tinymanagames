@@ -27,6 +27,7 @@ A single static page with no build step.
 | `skidoodle-title.jpg` | Title screen for Ski Doodle |
 | `bambinos-title.jpg` | Title art for Bambino's |
 | `pinballempire-title.jpg` | Title screen for Pinball Empire |
+| `bountyblues-title.jpg` | Key art for Bounty Blues Pinball |
 
 ## Run it locally
 
