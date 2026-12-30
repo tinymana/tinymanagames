@@ -29,6 +29,7 @@ A single static page with no build step.
 | `pinballempire-title.jpg` | Title screen for Pinball Empire |
 | `bountyblues-title.jpg` | Key art for Bounty Blues Pinball |
 | `offthewall-title.jpg` | Key art for Off the Wall |
+| `tanglwood-title.jpg` | Key art for Tanglwood |
 
 ## Run it locally
 
